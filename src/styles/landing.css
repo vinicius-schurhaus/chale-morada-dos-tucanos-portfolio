@@ -1,0 +1,56 @@
+main p:not(.eyebrow, .hero-description, .position, .access-note) {
+  text-align: justify;
+}
+
+.section-title {
+  font-size: clamp(2.25rem, 5vw, 4.375rem);
+  letter-spacing: -0.04em;
+}
+
+.section-eyebrow {
+  margin-bottom: 1.1rem;
+}
+
+.section-panel {
+  display: grid;
+  min-height: 100svh;
+}
+
+.section-panel--padded {
+  align-items: center;
+  padding-block: clamp(2.75rem, 7svh, 6.5rem);
+}
+
+.text-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  margin-top: 1.1rem;
+  font-weight: 700;
+}
+
+.text-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-story-active] {
+    min-height: calc(100svh + var(--story-distance, 76svh));
+  }
+
+  [data-story-active] > [data-story-panel] {
+    position: sticky;
+    inset-block-start: 0;
+  }
+
+  [data-reveal-pending]:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 64rem), (max-width: 86rem) and (pointer: coarse) {
+  .section-panel--padded {
+    padding-block: clamp(2.5rem, 6svh, 4rem);
+  }
+}

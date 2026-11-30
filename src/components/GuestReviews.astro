@@ -1,0 +1,107 @@
+---
+import { Star } from "@lucide/astro";
+
+const guestReviews = [
+  {
+    quote:
+      "Experiência incrível, lugar super aconchegante e muito bem organizado, tudo um espetáculo.",
+    author: "Bruno G.",
+    platform: "Google",
+  },
+  {
+    quote:
+      "A vista é algo fora do comum! Acordar com o canto dos pássaros foi renovador.",
+    author: "Adriana Luzia",
+    platform: "Airbnb",
+  },
+  {
+    quote:
+      "Gostamos de absolutamente tudo! A anfitriã foi extremamente gentil e prestativa e até nos deixou um presente.",
+    author: "Melissa",
+    platform: "Booking",
+  },
+];
+---
+
+<section
+  class="guest-reviews"
+  id="depoimentos"
+  aria-labelledby="depoimentos-title"
+  data-story
+  data-story-release-on-tablet
+>
+  <div class="section-panel section-panel--padded" data-story-panel>
+    <div class="wrap">
+      <div data-reveal>
+        <p class="eyebrow section-eyebrow">Depoimentos</p>
+        <h2 class="section-title" id="depoimentos-title">
+          Quem já viveu a Morada
+        </h2>
+      </div>
+      <div class="review-grid">
+        {guestReviews.map(({ quote, author, platform }) => (
+          <figure class="review" data-story-part>
+            <div class="review-stars" role="img" aria-label="5 de 5 estrelas">
+              {Array.from({ length: 5 }, () => (
+                <Star size={16} fill="currentColor" aria-hidden="true" />
+              ))}
+            </div>
+            <blockquote>“{quote}”</blockquote>
+            <figcaption>
+              {author} · {platform}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .guest-reviews {
+    background: var(--forest-deep);
+    color: var(--white);
+  }
+
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2.2vw, 1.75rem);
+    margin-top: clamp(1.5rem, 5svh, 3rem);
+  }
+
+  .review {
+    display: grid;
+    align-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: clamp(1rem, 2.8vw, 2rem);
+    border: 1px solid rgb(255 254 250 / 0.25);
+    border-radius: 0.25rem;
+  }
+
+  .review blockquote {
+    margin: 0;
+    font-size: clamp(1rem, 1.3vw, 1.125rem);
+  }
+
+  .review-stars {
+    display: flex;
+    gap: 0.25rem;
+    color: var(--warm-accent);
+  }
+
+  .review figcaption {
+    color: var(--on-forest-muted);
+  }
+
+  @media (max-width: 64rem), (max-width: 86rem) and (pointer: coarse) {
+    .review-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .review {
+      gap: 0.5rem;
+    }
+  }
+</style>

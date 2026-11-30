@@ -1,0 +1,154 @@
+---
+import type { ImageMetadata } from "astro";
+import ResponsivePhoto from "./ResponsivePhoto.astro";
+
+interface Props {
+  id: string;
+  variant: "celebrations" | "flavors";
+  photoSide: "left" | "right";
+  photo: ImageMetadata;
+  photoAlt: string;
+  eyebrow: string;
+  title: string;
+  titleSecondLine?: string;
+  description: string;
+  detail: string;
+}
+
+const {
+  id,
+  variant,
+  photoSide,
+  photo,
+  photoAlt,
+  eyebrow,
+  title,
+  titleSecondLine,
+  description,
+  detail,
+} = Astro.props;
+const headingId = `${id}-title`;
+---
+
+<section
+  class:list={[
+    "feature",
+    variant,
+    { "feature--photo-left": photoSide === "left" },
+  ]}
+  id={id}
+  aria-labelledby={headingId}
+  data-story="skip-tablet"
+>
+  <div class="section-panel section-panel--padded" data-story-panel>
+    <div class="wrap feature-inner" data-reveal>
+      <div class="feature-copy">
+        <p class="eyebrow section-eyebrow">{eyebrow}</p>
+        <h2 class="section-title" id={headingId}>
+          {title}
+          {titleSecondLine && (
+            <>
+              {" "}
+              <span>{titleSecondLine}</span>
+            </>
+          )}
+        </h2>
+        <p class="feature-description">{description}</p>
+        <p class="feature-description" data-story-part>
+          {detail}
+        </p>
+        <slot />
+      </div>
+      <ResponsivePhoto
+        class="feature-photo"
+        src={photo}
+        alt={photoAlt}
+        desktopWidth={960}
+        desktopWidths={[480, 720, 960, 1280]}
+        desktopRatio={5 / 4}
+        mobileRatio={8 / 5}
+        desktopSizes="min(42vw, 34rem)"
+        mobileSizes="min(90vw, 73rem)"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .celebrations {
+    background: var(--paper);
+  }
+
+  .flavors {
+    background: var(--white);
+  }
+
+  .feature--photo-left {
+    --feature-areas: "photo copy";
+  }
+
+  .feature-inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: var(--feature-areas, "copy photo");
+    align-items: center;
+    gap: clamp(1.5rem, 6vw, 6rem);
+  }
+
+  .feature-copy {
+    grid-area: copy;
+  }
+
+  .feature-copy h2 {
+    max-width: 14ch;
+  }
+
+  .feature-description {
+    max-width: 43ch;
+    margin-top: 0.9rem;
+    color: var(--muted);
+  }
+
+  .feature-photo {
+    grid-area: photo;
+    width: 100%;
+    height: auto;
+    max-height: min(52svh, 31rem);
+    aspect-ratio: 5 / 4;
+    border-radius: 0.25rem;
+    object-fit: cover;
+  }
+
+  .flavors .feature-photo {
+    object-position: center 43%;
+  }
+
+  .flavors .feature-copy {
+    container-type: inline-size;
+  }
+
+  .flavors .feature-copy h2 {
+    max-width: none;
+    font-size: clamp(1.5rem, 9cqi, 3.5rem);
+  }
+
+  .flavors .feature-copy h2 span {
+    display: block;
+  }
+
+  @media (max-width: 64rem), (max-width: 86rem) and (pointer: coarse) {
+    .feature-inner {
+      grid-template-columns: 1fr;
+      grid-template-areas: "copy" "photo";
+    }
+
+    .feature-photo {
+      max-height: 28svh;
+      aspect-ratio: 16 / 10;
+    }
+
+    .feature-copy h2 {
+      font-size: clamp(1.75rem, 8.4vw, 2.25rem);
+    }
+  }
+</style>

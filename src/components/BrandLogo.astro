@@ -1,0 +1,25 @@
+---
+import logo from "../assets/logo-morada.svg";
+
+interface Props {
+  loading?: "lazy" | "eager";
+}
+
+const { loading } = Astro.props;
+---
+
+<img
+  class="logo-on-dark"
+  src={logo.src}
+  width="302"
+  height="68"
+  alt="Chalé Morada dos Tucanos, início"
+  loading={loading}
+/>
+
+<style>
+  .logo-on-dark {
+    height: auto;
+    filter: brightness(0) invert(1);
+  }
+</style>

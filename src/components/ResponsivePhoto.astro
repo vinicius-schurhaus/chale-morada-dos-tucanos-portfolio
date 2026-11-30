@@ -1,0 +1,75 @@
+---
+import type { ImageMetadata } from "astro";
+import type { HTMLAttributes } from "astro/types";
+import { getImage, Image } from "astro:assets";
+
+interface Props extends Omit<
+  HTMLAttributes<"img">,
+  "src" | "width" | "height" | "sizes"
+> {
+  src: ImageMetadata;
+  alt: string;
+  desktopWidth: number;
+  desktopWidths: number[];
+  desktopRatio: number;
+  mobileRatio: number;
+  desktopSizes: string;
+  mobileSizes: string;
+  mobileWidths?: number[];
+  portraitCrop?: boolean;
+  priority?: boolean;
+}
+
+const {
+  src,
+  alt,
+  desktopWidth,
+  desktopWidths,
+  desktopRatio,
+  mobileRatio,
+  desktopSizes,
+  mobileSizes,
+  mobileWidths = desktopWidths,
+  portraitCrop = false,
+  priority = false,
+  ...attributes
+} = Astro.props;
+const compactMedia =
+  "(max-width: 64rem), (max-width: 86rem) and (pointer: coarse)";
+const transform = { src, format: "webp", fit: "cover", quality: 75 } as const;
+const mobileWidth = mobileWidths[0];
+const mobile = await getImage({
+  ...transform,
+  width: mobileWidth,
+  height: Math.round(mobileWidth / mobileRatio),
+  widths: mobileWidths,
+  sizes: mobileSizes,
+});
+---
+
+<picture>
+  <source
+    media={
+      portraitCrop ? `${compactMedia}, (orientation: portrait)` : compactMedia
+    }
+    type="image/webp"
+    srcset={mobile.srcSet.attribute}
+    sizes={mobileSizes}
+  />
+  <Image
+    {...attributes}
+    {...transform}
+    alt={alt}
+    width={desktopWidth}
+    height={Math.round(desktopWidth / desktopRatio)}
+    widths={desktopWidths}
+    sizes={desktopSizes}
+    priority={priority}
+  />
+</picture>
+
+<style>
+  picture {
+    display: contents;
+  }
+</style>

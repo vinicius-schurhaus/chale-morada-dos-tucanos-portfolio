@@ -1,0 +1,10 @@
+[mcp_servers.motion]
+url = "https://mcp.motion.dev"
+enabled = true
+
+[mcp_servers.astro-docs]
+command = "npx"
+args = ["-y", "mcp-remote", "https://mcp.docs.astro.build/mcp"]
+
+[mcp_servers.astro-docs.tools.search_astro_docs]
+approval_mode = "approve"

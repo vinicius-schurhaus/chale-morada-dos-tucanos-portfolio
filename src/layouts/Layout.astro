@@ -1,0 +1,228 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const socialImageUrl = new URL("/social-preview.png", canonicalUrl);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+        // Set this before the browser restores the previous scroll position.
+        const root = document.documentElement;
+        root.setAttribute("data-scroll-reset-pending", "");
+        history.scrollRestoration = "manual";
+
+        if (location.hash) {
+          history.replaceState(
+            history.state,
+            "",
+            location.pathname + location.search,
+          );
+        }
+
+        window.addEventListener(
+          "pageshow",
+          () => {
+            requestAnimationFrame(() => {
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+              history.scrollRestoration = "auto";
+              root.removeAttribute("data-scroll-reset-pending");
+              document.dispatchEvent(new Event("morada:scroll-reset"));
+            });
+          },
+          { once: true },
+        );
+      }
+    </script>
+    <meta name="theme-color" content="#33443c" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl.href} />
+    <meta property="og:image" content={socialImageUrl.href} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Logotipo do Chalé Morada dos Tucanos em branco sobre fundo verde-escuro."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">
+      Ir para o conteúdo
+    </a>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: "Open Sans";
+    src: url("@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2")
+      format("woff2");
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "TAN Mon Cheri";
+    src: url("../assets/fonts/tan-mon-cheri.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  :root {
+    --forest: #33443c;
+    --forest-deep: #24332c;
+    --paper: #f9f8f4;
+    --white: #fffefa;
+    --ink: #202b25;
+    --muted: #47544d;
+    --on-forest-muted: #d5dfd6;
+    --line: #d9ddd3;
+    --warm-accent: #f3deca;
+    --font-body: "Open Sans", sans-serif;
+    --font-heading: "TAN Mon Cheri", Georgia, serif;
+    --side-space: clamp(1.375rem, 5vw, 4rem);
+    --content-width: 73rem;
+    --site-header-height: 4.5rem;
+    --site-header-offset: 1rem;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--forest-deep);
+    overscroll-behavior-y: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.7 var(--font-body);
+    overflow-wrap: anywhere;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  img {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  .wrap {
+    width: min(100% - 2 * var(--side-space), var(--content-width));
+    margin-inline: auto;
+  }
+
+  .eyebrow {
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .button {
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+    background: var(--forest);
+    color: var(--white);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .button:hover {
+    background: var(--forest-deep);
+  }
+
+  .button svg {
+    flex: none;
+  }
+
+  .button--light {
+    background: var(--white);
+    color: var(--forest-deep);
+  }
+
+  .button--light:hover {
+    background: #e6e9df;
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 3;
+    inset: 0.75rem auto auto 0.75rem;
+    padding: 0.6rem 1rem;
+    transform: translateY(-200%);
+    background: var(--white);
+    color: var(--forest-deep);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+</style>

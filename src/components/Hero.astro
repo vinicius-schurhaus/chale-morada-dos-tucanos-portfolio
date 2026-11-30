@@ -1,0 +1,168 @@
+---
+import { ArrowDown } from "@lucide/astro";
+import ResponsivePhoto from "./ResponsivePhoto.astro";
+import sunrise from "../assets/photos/sunrise-over-the-valley.jpg";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <!-- A 4:5 crop needs 80% of the hero height to cover the full viewport. -->
+  <ResponsivePhoto
+    class="hero-image"
+    src={sunrise}
+    alt="Amanhecer rosado sobre o vale entre as palmeiras, visto do chalé"
+    desktopWidth={1920}
+    desktopWidths={[480, 768, 1100, 1440, 1920, 2560]}
+    mobileWidths={[480, 640, 768, 960, 1280, 1536]}
+    desktopRatio={16 / 9}
+    mobileRatio={4 / 5}
+    desktopSizes="100vw"
+    mobileSizes="max(100vw, 80svh)"
+    portraitCrop
+    priority
+  />
+  <div class="wrap hero-inner">
+    <div class="hero-copy" data-hero-reveal>
+      <p class="eyebrow">Santo Amaro da Imperatriz · SC</p>
+      <h1 id="hero-title">
+        Um refúgio <em>para dois.</em>
+      </h1>
+      <p class="hero-description">
+        Chalé privativo na Mata Atlântica, com vista para o vale e tempo de
+        sobra para ficar a dois.
+      </p>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#chale" aria-label="Conheça o chalé">
+    <ArrowDown size={24} aria-hidden="true" />
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    min-height: 100svh;
+    padding-top: calc(var(--site-header-offset) + var(--site-header-height));
+    isolation: isolate;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    background: var(--forest-deep);
+    color: var(--white);
+  }
+
+  .hero-image,
+  .hero::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 46%;
+  }
+
+  .hero::after {
+    background: linear-gradient(
+      90deg,
+      rgba(15, 23, 19, 0.86),
+      rgba(15, 23, 19, 0.58) 33%,
+      transparent 72%
+    );
+    content: "";
+  }
+
+  .hero-inner {
+    padding-block: clamp(2rem, 8svh, 5rem) 1.5rem;
+  }
+
+  .hero-copy {
+    max-width: 35rem;
+  }
+
+  .hero .eyebrow {
+    margin-bottom: 1.25rem;
+  }
+
+  h1 {
+    font-size: clamp(2.125rem, 6vw, 4.25rem);
+    letter-spacing: -0.045em;
+  }
+
+  h1 em {
+    display: block;
+    color: var(--warm-accent);
+    font-style: normal;
+  }
+
+  .hero-description {
+    max-width: 33ch;
+    margin-top: 1.6rem;
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+  }
+
+  .hero-scroll {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: clamp(1rem, 4svh, 2.5rem);
+    place-items: center;
+    justify-self: center;
+    border: 1px solid rgb(255 254 250 / 0.7);
+    border-radius: 50%;
+    background: rgb(15 23 19 / 0.45);
+    color: var(--white);
+  }
+
+  .hero-scroll:hover {
+    background: var(--white);
+    color: var(--forest-deep);
+  }
+
+  .hero-scroll:focus-visible {
+    outline-color: var(--white);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-scroll-reset-pending]) .hero-copy {
+      opacity: 0;
+    }
+
+    .hero-scroll {
+      transition:
+        background-color 180ms ease-out,
+        color 180ms ease-out;
+    }
+  }
+
+  @media (max-width: 64rem), (max-width: 86rem) and (pointer: coarse) {
+    .hero {
+      padding-top: 0;
+    }
+
+    .hero .eyebrow {
+      margin-bottom: 0.875rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.09em;
+    }
+
+    .hero-image {
+      object-position: 43% 45%;
+    }
+
+    .hero::after {
+      background: linear-gradient(
+        0deg,
+        rgba(15, 23, 19, 0.98),
+        rgba(15, 23, 19, 0.69) 53%,
+        transparent 95%
+      );
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 10vw, 4.25rem);
+    }
+  }
+</style>
